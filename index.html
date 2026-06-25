@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İlayda Lider Olacak mı?</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
+body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;background:#fff8d6;
+background-image:radial-gradient(#ffffffaa 2px,transparent 2px);background-size:42px 42px}
+.card{background:rgba(255,255,255,.6);backdrop-filter:blur(12px);padding:40px;border-radius:32px;box-shadow:0 20px 40px rgba(0,0,0,.12);width:min(92vw,650px);text-align:center;position:relative}
+.card:before{content:"🐾 🐾 🐾";position:absolute;right:20px;top:12px;opacity:.35}
+.profile{width:170px;height:170px;margin:auto;padding:7px;border-radius:50%;background:linear-gradient(45deg,#ffe8a8,#ffd8ea,#fff)}
+.profile img,.leader img{width:100%;height:100%;object-fit:cover}
+.profile img{border-radius:50%}
+h1{margin:18px 0;color:#6f5a42}
+p{color:#8b765d;margin-bottom:26px}
+.buttons{display:flex;justify-content:center;gap:20px}
+button{padding:15px 34px;border:none;border-radius:999px;font-size:20px;font-weight:700;cursor:pointer}
+#yes{background:#ffbfd2;color:#fff}
+#yes:hover{transform:scale(1.06)}
+#no{background:#fff;color:#666}
+.leader{display:none}
+.leader img{width:320px;height:320px;border-radius:26px;padding:8px;background:linear-gradient(135deg,#ffe9aa,#ffd7ea,#fff)}
+.float{position:fixed;bottom:-40px;animation:rise 5s linear forwards}
+@keyframes rise{to{transform:translateY(-120vh) rotate(360deg);opacity:0}}
+</style></head>
+<body>
+<div class="card">
+<div id="start">
+<div class="profile"><img src="https://i.hizliresim.com/91g5h8j.png"></div>
+<h1>🐱✨ İlayda Lider Olacak mı? ✨</h1>
+<p>Kediler Yüksek Konseyi tarafından onaylanmıştır. 💛</p>
+<div class="buttons">
+<button id="yes">💗 Evet</button>
+<button id="no">🤍 Hayır</button>
+</div>
+</div>
+<div class="leader" id="leader">
+<h1>👑 YAŞASIN YÜCE LİDERİMİZ 👑</h1>
+<img src="https://i.hizliresim.com/3uj67mu.jpg">
+<p><b>İlayda oy birliğiyle lider seçildi!</b><br>🐱 Kediler de bu kararı destekliyor. 💛</p>
+</div>
+</div>
+<script>
+const no=document.getElementById("no");
+let escaped=false;
+
+function moveNo(){
+ if(!escaped){
+   const r=no.getBoundingClientRect();
+   no.style.position="fixed";
+   no.style.left=r.left+"px";
+   no.style.top=r.top+"px";
+   escaped=true;
+ }
+ const pad=15;
+ const x=Math.random()*(window.innerWidth-no.offsetWidth-pad*2)+pad;
+ const y=Math.random()*(window.innerHeight-no.offsetHeight-pad*2)+pad;
+ no.style.left=x+"px";
+ no.style.top=y+"px";
+}
+
+["mouseenter","mouseover","mousedown","touchstart","click"].forEach(ev=>{
+ no.addEventListener(ev,e=>{e.preventDefault();moveNo();});
+});
+
+document.addEventListener("mousemove",e=>{
+ if(!escaped) return;
+ const r=no.getBoundingClientRect();
+ const cx=r.left+r.width/2, cy=r.top+r.height/2;
+ if(Math.hypot(e.clientX-cx,e.clientY-cy)<130) moveNo();
+});
+
+document.getElementById("yes").onclick=()=>{
+ document.getElementById("start").style.display="none";
+ document.getElementById("leader").style.display="block";
+ setInterval(()=>{
+  const arr=["❤️","💛","🌼","🐾","✨","🐱"];
+  const d=document.createElement("div");
+  d.className="float";
+  d.textContent=arr[Math.floor(Math.random()*arr.length)];
+  d.style.left=Math.random()*100+"vw";
+  d.style.fontSize=(22+Math.random()*20)+"px";
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),5000);
+ },120);
+}
+</script>
+</body></html>
